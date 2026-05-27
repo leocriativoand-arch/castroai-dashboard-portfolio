@@ -1,72 +1,95 @@
-# Castro AI · Dashboard
+# Castro AI Dashboard
 
-Dashboard de gestão para a Castro AI — clientes, campanhas, financeiro e pipeline comercial.
+Dashboard completo de gestão de agência de tráfego pago, desenvolvido com React, Node.js, Supabase e integração com APIs do Meta Ads e Claude AI.
 
-## Stack
-- **Frontend**: React + Vite
-- **Auth**: Supabase Auth
-- **Banco**: Supabase (PostgreSQL)
-- **Deploy**: Docker + Traefik no VPS
+## 🚀 Funcionalidades
 
-## Setup no VPS
+### CRM de Clientes
+- Cards com perfil estratégico gerado por IA
+- Score de saúde do cliente (financeiro + performance + relacionamento)
+- Histórico de interações e tarefas
+- Histórico financeiro completo
+- Onboarding digital com link único por cliente
 
-### 1. Clonar o repositório
+### BI de Campanhas (Meta Ads)
+- KPIs interativos estilo Google Ads
+- Gráfico de linha por métrica selecionada
+- Breakdown por horário, gênero, idade e dispositivo
+- Criativos com métricas de performance
+- Saldo da conta em tempo real
+
+### Inteligência Artificial (Claude API)
+- Diagnóstico automático por cliente
+- Sugestões de campanhas aprofundadas respeitando contexto do negócio
+- Briefing diário da carteira completa
+- Score de saúde calculado com dados reais
+- Perfil estratégico gerado automaticamente
+- Relatório em HTML personalizado por cliente
+
+### CRM Operacional
+- Pipeline Kanban comercial
+- Tarefas com prioridade e vencimento
+- Central de alertas automáticos
+- Financeiro mensal automatizado via n8n
+
+### Configurações
+- Gestão de integrações Meta Ads
+- Base de conhecimento por cliente (contexto estratégico para IA)
+- Dados da agência
+- Segmentos customizáveis
+
+## 🛠️ Stack Técnica
+
+- **Frontend:** React + Vite + CSS-in-JS
+- **Backend:** Node.js + Express
+- **Banco de dados:** Supabase (PostgreSQL)
+- **Autenticação:** Supabase Auth
+- **IA:** Anthropic Claude API (Sonnet + Haiku)
+- **Ads:** Meta Marketing API
+- **Automação:** n8n
+- **Infraestrutura:** Docker + Traefik + VPS
+
+## ⚙️ Configuração
+
+### Variáveis necessárias
+
+**Frontend** (`frontend/src/lib/supabase.js`):
+SUPABASE_URL=YOUR_SUPABASE_URL
+SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+**Backend** (`.env`):
+ANTHROPIC_KEY=YOUR_ANTHROPIC_KEY
+PORT=3000
+SUPABASE_URL=YOUR_SUPABASE_URL
+SUPABASE_KEY=YOUR_SUPABASE_SERVICE_KEY
+**Meta Ads:**
+META_SYSTEM_USER_TOKEN=YOUR_META_SYSTEM_USER_TOKEN
+
+### Deploy com Docker
+
 ```bash
-git clone <seu-repo> /root/castroai-dashboard
-cd /root/castroai-dashboard
+docker-compose up -d
 ```
 
-### 2. Configurar variáveis de ambiente
-```bash
-cp .env.example .env
-nano .env
-```
+## 📸 Screenshots
 
-Preencher:
-```
-SUPABASE_URL=https://xxxx.supabase.co
-SUPABASE_ANON_KEY=eyxxxx
-SUPABASE_SERVICE_KEY=eyxxxx
-```
+> Dashboard em produção em `app.castroai.com.br`
 
-### 3. Criar usuário no Supabase Auth
-No painel do Supabase → Authentication → Users → Add user:
-- Email: contato@castroai.com.br
-- Senha: (sua senha)
+## 📄 Arquitetura
+castroai-dashboard/
+├── frontend/          # React + Vite
+│   └── src/
+│       ├── pages/     # Clientes, Campanhas, Financeiro, etc.
+│       ├── components/ # Sidebar
+│       └── lib/       # Supabase client
+├── backend/           # Node.js (estrutura base)
+└── docker-compose.yml
+## 🔗 Serviços externos necessários
 
-### 4. Subir os containers
-```bash
-docker-compose up -d --build
-```
+- [Supabase](https://supabase.com) — banco de dados e autenticação
+- [Anthropic](https://anthropic.com) — Claude API
+- [Meta for Developers](https://developers.facebook.com) — Marketing API
+- [n8n](https://n8n.io) — automações
 
-### 5. Apontar o DNS
-No seu provedor de DNS, adicionar registro A:
-- Nome: `app`
-- Valor: IP do seu VPS
+---
 
-O Traefik cuida do SSL automaticamente via Let's Encrypt.
-
-## Acesso
-`https://app.castroai.com.br`
-
-## Adicionar campanhas Meta (após System User)
-Quando o System User estiver criado e o token permanente gerado:
-1. Inserir na tabela `integracoes` do Supabase
-2. Descomentar a integração na página `Campanhas.jsx`
-
-## Estrutura
-```
-frontend/
-├── src/
-│   ├── pages/
-│   │   ├── Login.jsx
-│   │   ├── Dashboard.jsx
-│   │   ├── Clientes.jsx
-│   │   ├── Financeiro.jsx
-│   │   ├── Kanban.jsx
-│   │   └── Campanhas.jsx
-│   ├── components/
-│   │   └── Sidebar.jsx
-│   └── lib/
-│       └── supabase.js
-```
+Desenvolvido por **Leonardo Castro** — [Castro AI](https://castroai.com.br)
