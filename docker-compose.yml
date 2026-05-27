@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: castroai-frontend
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.castroai.rule=Host(`app.castroai.com.br`)
+      - traefik.http.routers.castroai.tls=true
+      - traefik.http.routers.castroai.entrypoints=web,websecure
+      - traefik.http.routers.castroai.tls.certresolver=mytlschallenge
+      - traefik.http.middlewares.castroai.headers.SSLRedirect=true
+      - traefik.http.middlewares.castroai.headers.STSSeconds=315360000
+      - traefik.http.middlewares.castroai.headers.browserXSSFilter=true
+      - traefik.http.middlewares.castroai.headers.contentTypeNosniff=true
+      - traefik.http.middlewares.castroai.headers.forceSTSHeader=true
+      - traefik.http.middlewares.castroai.headers.SSLHost=castroai.com.br
+      - traefik.http.middlewares.castroai.headers.STSIncludeSubdomains=true
+      - traefik.http.middlewares.castroai.headers.STSPreload=true
+      - traefik.http.routers.castroai.middlewares=castroai@docker
+      - traefik.http.services.castroai.loadbalancer.server.port=80
+    networks:
+      - n8n_default
+
+networks:
+  n8n_default:
+    external: true
